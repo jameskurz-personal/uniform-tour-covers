@@ -1,0 +1,174 @@
+\section{From matching laws to tours}\label{sec:tours}
+
+We now work in a three-edge-connected cubic graph $G$. Every shore of a
+3- or 4-cut is connected, since two components would contribute at
+least six boundary edges. From now on we call a law \emph{avoiding}
+if it has marginals $1/3$ and avoids every nontrivial 4-cut.
+
+\subsection{Splitting at three edges}
+
+Two 3-cuts cannot cross. Otherwise the four regions of their shores
+have alternating parities around the crossing, because both shores of
+each cut are odd. The opposite pair of even regions has total boundary
+at least eight. For either opposite pair the sum is at most six, by cut
+submodularity applied after orienting the shores suitably.
+
+The three edges of a nontrivial 3-cut have distinct ends on either side.
+Moving a common end across the cut would give a cut of size at most two.
+Hence each of the two contractions is simple and cubic. Cuts lift, so
+three-edge-connectivity persists. In a bipartite graph, subtracting the
+degree sums of the two color classes on one shore shows that the
+difference between their numbers of outgoing edges is a multiple of
+three. All three therefore leave from the same color class, and either
+contraction preserves bipartiteness.
+
+Since the 3-cuts are laminar, every other nontrivial 3-cut survives in
+one of the two pieces. Conversely a nontrivial 3-cut of a piece lifts to
+one of $G$. The resulting factors are consequently independent of the
+order of splitting, up to isomorphism. They are cyclically
+four-edge-connected, meaning that no cut of fewer than four edges
+separates two cycles. There are only $O(|V|)$ factors.
+
+\begin{lemma}\label{lem:split}
+An avoiding law exists on $G$ if and only if one exists on each factor.
+Given the factor laws explicitly, a law on $G$ can be constructed in
+polynomial time.
+\end{lemma}
+
+\begin{proof}
+A perfect matching meets any 3-cut in an odd number of edges, by counting
+matched vertices on one shore. Under the marginal condition the mean is
+one. Thus every support matching takes exactly one of the three edges,
+each with probability $1/3$. Restricting it across a contraction gives a
+perfect matching. Since expanding a contracted vertex can only enlarge
+a shore, every nontrivial 4-cut of a factor lifts to a nontrivial 4-cut.
+This proves necessity.
+
+Conversely, couple the factor laws across each 3-cut according to the
+single selected edge. The list procedure in Section~\ref{sec:a2} preserves
+the marginals and adds support sizes. In the resulting law every 3-cut,
+including cuts other than the one just used for gluing, is met exactly
+once. A 4-cut crossing no splitting cut descends through successive
+contractions to one factor, where it is either trivial or avoided by
+hypothesis.
+
+It remains to rule out saturation of a 4-cut $\delta(S)$ crossing a
+3-cut $\delta(A)$. Write
+\[
+ a=S\cap A,\qquad b=S\setminus A,\qquad c=A\setminus S,\qquad
+ d=V\setminus(S\cup A).
+\]
+Complement $S$ if necessary so that $a,b$ have odd size and $c,d$ have
+even size. Write $\partial x=|\delta(x)|$ for these regions and $e(x,y)$
+for the number of edges between two of them. Counting the cut edges gives
+\[
+ \partial a+\partial d=7-2e(b,c),\qquad
+ \partial b+\partial c=7-2e(a,d).
+\]
+In each sum the odd region contributes at least three and the even region
+at least four. Both bounds are tight, and both diagonal edge counts vanish.
+Using $\partial a=\partial b=3$, $\partial c=\partial d=4$ and
+$e(a,b)+e(c,d)=3$ yields
+\[
+           \bigl(e(a,b),e(a,c),e(b,d),e(c,d)\bigr)=(1,2,2,2).
+\]
+Saturation of $\delta(S)$ would take both $a$--$c$ edges. They belong
+to the 3-cut $\delta(a)$, which takes exactly one. This contradiction
+finishes the gluing argument.
+\end{proof}
+
+The factor condition genuinely extends global laminarity. If $|V|\ge8$
+and a nontrivial 3-cut exists, choose its larger shore $A$, of size at
+least five. For each of its three distinct attachment vertices $y$,
+the set $A\setminus\{y\}$ has boundary four. Both shores have size at
+least four, and these three sets cross pairwise.
+
+\subsection{Packing trees after contraction}
+
+\begin{proof}[Proof of Theorem U$^+$]
+Apply Theorem A2 to the nontrivial 4-cuts of each factor, and use
+Lemma~\ref{lem:split}. For an outcome $P$ let $F=E\setminus P$.
+Contract every cycle of $F$, discard loops, and retain parallel edges
+with their labels. Every cut of $G/F$ lifts to a cut contained in $P$.
+It therefore has size at least five. If $G$ is bipartite, each cycle
+of $F$ has even length. Each lifted shore then has even order and its
+cut has even size, hence size at least six. This is the contraction
+observation of Haddadan, Newman and Ravi~\cite{hnr}.
+
+Put $k=5$ in general and $k=6$ in the bipartite case. If $G/F$ has one
+vertex use the empty tree. Otherwise a partition into $r\ge2$ parts
+has at least $kr/2$ crossing edges, by summing boundary sizes. Double
+every edge of $G/F$ temporarily. Each partition now has at least
+$kr\ge k(r-1)$ crossing edges, so the Nash-Williams--Tutte packing
+theorem~\cite{nw,tutte} gives $k$ edge-disjoint spanning trees.
+Project a uniformly chosen one back to $G/F$. Each original edge has
+conditional inclusion probability at most $2/k$.
+
+Lift the tree to its original labels and add two copies to $F$. The
+result is connected, spanning and even. An edge pays once with probability
+$2/3$. Only in the remaining third can it be doubled. Thus
+\[
+ \mathbb E\,m_T(e)\ \le\ \frac23+\frac13\cdot2\cdot\frac2k
+       =\begin{cases}
+            14/15 & (k=5),\\
+            8/9 & (k=6).
+         \end{cases}
+\]
+All required cuts can be listed by deleting triples or quadruples of
+edges and checking the resulting shores. The doubled graph has polynomial
+size and the packing can be found by graphic matroid union. One can
+equivalently compute a fractional spanning-tree packing by the matroid
+polytope algorithms of Cunningham~\cite{cunningham} and the decomposition
+method of~\cite{gls}. With the doubled graph each matching gives at most
+six tours. All operations are deterministic, since the output lists the
+distribution explicitly.
+\end{proof}
+
+\subsection{Non-Hamiltonian graphs of unbounded order}\label{sec:horton}
+
+\begin{prop}
+For every integer $j\ge0$, the class $\UU$ contains a non-Hamiltonian
+bipartite graph on $96+4j$ vertices.
+\end{prop}
+
+\begin{proof}
+Start with Horton's 96-vertex graph~\cite{bm}. We give the finite checks
+for the labelled copy in the certificate file. Vertices $93,94,95$ form
+an independent set. The other vertices are three blocks of order 31,
+numbered consecutively from zero. Each block sends one edge to each
+of the three remaining vertices. The graph is simple, cubic, bipartite
+and three-edge-connected. The only nontrivial 3-cuts are the boundaries
+of the blocks. The factor orders and corresponding numbers of nontrivial
+4-cuts are
+\[
+                        (6,0),\quad(32,1),\quad(32,1),\quad(32,1).
+\]
+Thus all factors satisfy the hypothesis, even though the original graph
+has 21 nontrivial 4-cuts. The supplied cover uses 108 tours and has
+maximum load $13/15$.
+
+For clarity, the non-Hamiltonicity check is local too. A Hamilton cycle
+must cross each block boundary twice. Its restriction to that block must
+be a spanning path between the corresponding two attachment vertices.
+For each block the possible pairs of outside neighbors are exactly
+$\{93,94\}$ and $\{94,95\}$. This is checked by extending a simple path
+one unused neighbor at a time, accepting the target only after the last
+vertex has been used. All three paths would require an edge at vertex
+$94$, exceeding its degree in a cycle.
+
+Now replace any vertex $v$ by $K_{3,3}-u$, joining its three degree-two
+vertices bijectively to the former neighbors of $v$. The new attachments
+can all receive the color of $v$. The operation preserves simplicity
+and cubicity. To see three-edge-connectivity, consider a cut splitting
+both sides of the new join. Each side with its old vertex removed is
+bridgeless and connected, since a cut of size at most one there could
+be extended to a cut of size at most two by placing the removed vertex
+on the side with more of its neighbors. Splitting both sides therefore
+costs at least four edges. All other cuts lift from one of the two
+original graphs or are the join itself.
+
+Splitting the new 3-cut recovers the old graph and one extra $K_{3,3}$
+factor. A Hamilton cycle would cross twice and contract to a Hamilton
+cycle of the old graph. Each replacement adds four vertices, so iteration
+proves the claim.
+\end{proof}

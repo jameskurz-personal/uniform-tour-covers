@@ -1,0 +1,184 @@
+\section{Two obstructions to uniformity}\label{sec:examples}
+
+For edge weights $w$ write $w(X)=\sum_{e\in X}w_e$. Every matching
+law with marginals $1/3$ satisfies $\mathbb E\,w(P)=w(E)/3$.
+A Farkas certificate against an avoiding law is therefore a vector with
+\begin{equation}\label{eq:farkas}
+          \max_{P\ {\rm avoiding}} w(P)<w(E)/3.
+\end{equation}
+Here the maximum runs over perfect matchings avoiding all the prescribed
+cuts. These certificates concern the matching law. The same graphs
+admit excellent tour covers.
+
+\subsection{Eight vertices}
+
+Take the Wagner graph, an 8-cycle in order $0,\ldots,7$ with the four
+opposite chords $i(i+4)$, $0\le i<4$. The shores $\{0,1,4,5\}$ and
+$\{1,2,5,6\}$ cross. Their boundaries are the two alternating perfect
+matchings of the rim. They are the only nontrivial 4-cuts, since such a
+shore must span four edges on four vertices and the only squares are
+the ones formed by consecutive pairs of opposite chords, up to complement.
+
+A matching with no chord saturates one of the two cuts. A matching
+with one chord is impossible, since removing its ends leaves two odd
+paths on the rim. Hence every avoiding matching uses at least two chords,
+whereas uniform marginals require a mean of $4/3$. Equivalently, give
+each rim edge weight $1$ and each chord weight $-1$. The five avoiding
+matchings have weights $0,0,0,0,-4$, giving $0<4/3$
+in~\eqref{eq:farkas}.
+
+The word \emph{uniform} is essential. The four chords form a perfect
+matching that avoids both cuts, so an avoiding matching exists and only the
+marginal condition fails. The failure can be measured. If a uniform law
+saturates one of the two cuts with total probability $s$, its mean number
+of chords is at least $2(1-s)$, so $s\ge1/3$. Equality holds when each of
+the six perfect matchings other than the four chords has probability $1/6$.
+No smaller simple three-edge-connected cubic graph
+has a nontrivial 4-cut at all.
+
+\subsection{Fourteen vertices in the bipartite case}
+
+Consider the bipartite graph with graph6 string
+\verb|M???FBObBCDOD_F??|. The following array specifies both the graph
+and an integer separating vector. Each column lists a right vertex $v$,
+its neighbors on the left and the weights of those three edges in the
+same order.
+\[
+\begin{array}{c|rrrrrrr}
+v&7&8&9&10&11&12&13\\ \hline
+N(v)&(0,1,2)&(0,1,3)&(0,4,5)&(1,2,6)&(2,4,6)&(3,5,6)&(3,4,5)\\
+w&(1,-1,0)&(0,1,1)&(1,-1,1)&(0,-1,1)&(1,1,0)&(-1,1,1)&(1,1,-1)
+\end{array}
+\]
+The graph is three-edge-connected with no nontrivial 3-cut. To check
+this, inspect the $2^{13}-1$ nonempty shores omitting vertex 13. In
+each column count the neighbors whose membership in the shore differs
+from that of $v$, then sum the seven counts. There are
+eight nontrivial 4-cuts and 27 perfect matchings, of which
+16 avoid all eight cuts. A direct check is
+to choose a neighbor in each column, rejecting a repeated neighbor.
+For each resulting permutation delete its matching and test whether
+any of the eight cut boundaries has disappeared. The weight enumerator
+of the surviving permutations is
+\[
+          \sum_{P\ {\rm avoiding}} z^{w(P)}
+          =z^{-5}+z^{-3}+2z^{-2}+2z^{-1}+2z+8z^2.
+\]
+Thus the maximum is $2$, while $w(E)/3=7/3$. The archive also gives a
+seven-cut subfamily with a second separation $5/2<8/3$.
+By Lemma~\ref{lem:split}, retaining either obstruction as a factor
+produces arbitrarily large failures of the matching condition.
+
+\subsection{What the tour optimum says}
+
+Let $\alpha^*(G)$ be the minimum possible maximum load of a tour
+distribution. The exact values for the two examples are
+\[
+      \alpha^*(\text{Wagner})=11/16,\qquad
+      \alpha^*(\text{bipartite example})=60/89 .
+\]
+Both graphs are Hamiltonian. In particular the second example separates
+the proposed matching condition from the desired $8/9$ cover by a wide
+margin.
+
+For each equality the certificate gives a rational tour distribution
+attaining the stated value and nonnegative edge prices $y$ summing to
+one. Every distribution has maximum load at least its expected price,
+which is at least the cheapest tour price. That last minimum is finite
+to check despite the unbounded multiplicities allowed in a tour.
+
+Indeed, let $Z$ be the set of edges of odd multiplicity. It is an even
+subgraph, possibly with isolated vertices. The remaining multiplicities
+are twice a multiset connecting the components of $Z$. With nonnegative
+prices the cheapest choice doubles a minimum spanning tree on the
+contracted graph. Conversely this always gives a tour, so the minimum is
+\[
+        \min_{Z\ {\rm even}}\{y(Z)+2\,\operatorname{mst}_y(G/Z)\}.
+\]
+The verifier enumerates all $2^{|E|-|V|+1}$ even subgraphs and evaluates
+each tree by Kruskal's algorithm. The dual minimum equals the displayed
+load in each case. Restricting $Z$ to spanning 2-factors gives the
+larger optima $3/4$ and $15/22$, respectively.
+
+\subsection{The census through sixteen vertices}
+
+Table~\ref{tab:census} covers simple three-edge-connected cubic graphs
+up to isomorphism. The input lists were generated with
+\texttt{geng} from nauty~\cite{nauty}, using connected cubic graphs
+before the edge-connectivity test. Among the bipartite graphs there
+is no failure below order fourteen, and the example above is the only
+one at that order. At order sixteen, $29$ of the $31$ bipartite graphs
+admit the law although only eight satisfy the factor condition.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Global laminarity ($L$), factorwise laminarity ($\UU$), and
+existence of the avoiding law. Load is the largest certified maximum
+load among graphs in $\UU$ in that row. A dash denotes an empty class.}
+\label{tab:census}
+\medskip
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+$n$&Bipartite&Total&$L$&$\UU$&Law&Failure&Load\\
+\midrule
+4&No&1&1&1&1&0&$2/3$\\
+6&No&1&1&1&1&0&$2/3$\\
+6&Yes&1&1&1&1&0&$2/3$\\
+\addlinespace
+8&No&3&0&2&2&1&$2/3$\\
+8&Yes&1&0&0&1&0&---\\
+10&No&12&2&8&10&2&$8/9$\\
+10&Yes&2&0&1&2&0&$2/3$\\
+\addlinespace
+12&No&53&7&29&42&11&$8/9$\\
+12&Yes&4&1&1&4&0&$5/6$\\
+14&No&330&45&174&266&64&$8/9$\\
+14&Yes&11&3&5&10&1&$5/6$\\
+\addlinespace
+16&No&2797&360&1418&2272&525&$8/9$\\
+16&Yes&31&7&8&29&2&$5/6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{Verification.}
+The accompanying \texttt{verify\_all.sh} uses Python 3.10 or later and
+only the standard library. It tests every supplied graph, enumerating one
+shore per cut by Gray code. Each positive record supplies matching
+probabilities or a tour list from which they can be recovered. Each
+negative record supplies a separator checked against every avoiding
+perfect matching. The program recomputes the factor condition and tests
+tour connectivity, parity and loads with exact arithmetic.
+
+For the larger examples, including Horton, the verifier labels each edge
+by its incidences with a fundamental cycle basis. A set of edges is a cut
+exactly when the sum of its labels over $\mathbb F_2$ vanishes. Comparing
+single labels and sums of pairs therefore lists all cuts of size at most
+four without enumerating all vertex subsets. The verifier checks finite
+witnesses. The polynomial running time in Theorem A2 belongs to the
+construction proved in Section~\ref{sec:algorithm}.
+
+\lead{Formal proof of the Wagner obstruction.}
+The folder \texttt{lean/} contains a Lean~4 proof, checked with Lean 4.37.0
+and Mathlib, that no uniform law on perfect matchings of the Wagner graph
+avoids both cuts. The theorem is \texttt{no\_uniform\_law} in the module
+\texttt{CrownJewels.Wagner}. The theorems \texttt{uniform\_law\_mass} and
+\texttt{uniform\_law\_mass\_sharp} give the bound $s\ge1/3$ and its sharpness.
+The proof has no \texttt{sorry}, uses only Lean's three standard axioms and
+passes a replay by \texttt{leanchecker}. No other result in this
+note has been formalized.
+
+\lead{A remaining question.}
+Which cyclically four-edge-connected cubic graphs admit an avoiding law?
+Lemma~\ref{lem:split} reduces the general question to these graphs.
+Even a negative answer for a particular graph leaves room to choose
+trees more carefully when some matching outcomes saturate a 4-cut.
+The $8/9$ question for all three-edge-connected cubic graphs remains open.
+
+\lead{Author's note.}
+AI systems, working under the author's direction, developed and drafted most
+of the mathematical arguments, wrote the programs and prepared the text. The
+author chose the problem, decided what to present and takes full
+responsibility for the content. The note has not had human peer review.
+Archive: \href{https://doi.org/10.5281/zenodo.25736463}{doi:10.5281/zenodo.25736463};
+code: \href{https://github.com/jameskurz-personal/uniform-tour-covers}{github.com/jameskurz-personal/uniform-tour-covers}.

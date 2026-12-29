@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this work or its certificates."
+title: "Uniform Tour Covers of Cubic Graphs and Laminar Four-Edge Cuts"
+authors:
+  - family-names: Kurz
+    given-names: James
+    affiliation: Independent Researcher
+    email: james.kurz@gmail.com
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+license: CC-BY-4.0
+version: "1.0.0"
+doi: "10.5281/zenodo.25736463"
+url: "https://doi.org/10.5281/zenodo.25736463"
+repository-code: "https://github.com/jameskurz-personal/uniform-tour-covers"
+keywords:
+  - cubic graphs
+  - perfect matchings
+  - uniform tour covers
+  - laminar cuts
+  - traveling salesman problem
+preferred-citation:
+  type: unpublished
+  title: "Uniform Tour Covers of Cubic Graphs and Laminar Four-Edge Cuts"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026
+  doi: "10.5281/zenodo.25736463"
+  notes: "Research preprint"
+  url: "https://doi.org/10.5281/zenodo.25736463"

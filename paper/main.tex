@@ -1,0 +1,75 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.08in,textheight=8.62in,headheight=15pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{18364B}
+\definecolor{accent}{HTML}{006D68}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Uniform Tour Covers of Cubic Graphs and Laminar Four-Edge Cuts},
+ pdfauthor={James Kurz},pdfsubject={Graph theory and combinatorial optimization},
+ pdfkeywords={cubic graphs, tour covers, perfect matchings, four-edge cuts}}
+\titleformat{\section}{\large\bfseries\sffamily\color{ink}}{\textcolor{accent}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1.15ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{.8ex}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{ink}James Kurz\hfil Uniform tour covers of cubic graphs}%
+\def\@oddfoot{\hfil\small\sffamily\color{ink}\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1.1em}
+\newtheorem*{a2}{Theorem A2}
+\newtheorem*{hardness}{Theorem H}
+\newtheorem*{cover}{Theorem U$^+$}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U^+}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\rule{.125\textwidth}{2.2pt}}\par\vspace{9pt}
+\noindent{\fontsize{22}{25}\selectfont\bfseries\color{ink}Uniform Tour Covers of Cubic Graphs\\
+and Laminar Four-Edge Cuts\par}
+\vspace{12pt}
+\noindent{\large James Kurz}\quad{\small Independent Researcher}\par
+\noindent{\small\href{mailto:james.kurz@gmail.com}{james.kurz@gmail.com}\quad
+\href{https://orcid.org/0009-0005-1784-7675}{ORCID 0009-0005-1784-7675}\quad
+\href{https://doi.org/10.5281/zenodo.25736463}{doi:10.5281/zenodo.25736463}\hfill
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
+\vspace{11pt}
+\noindent\textcolor{ink}{\rule{\textwidth}{.45pt}}\par
+\begin{abstract}
+To build a tour of a connected bridgeless cubic graph, take a spanning
+collection of disjoint cycles and double the edges of a tree joining them. How evenly can
+we spread the cost of the doubled edges?
+We obtain maximum expected edge multiplicity $14/15$, or $8/9$ in the
+bipartite case, for three-edge-connected cubic graphs whose nontrivial
+four-edge cuts are laminar in each factor of the three-cut decomposition.
+This includes infinitely many non-Hamiltonian bipartite graphs.
+For a prescribed laminar family of four-edge cuts with connected shores,
+the algorithm constructs a distribution on perfect matchings with marginals
+$1/3$ in which no matching contains any cut in the family.
+Optimizing a linear function over the same matchings is NP-hard even
+when the prescribed shores are vertex-disjoint squares.
+Two crossing cuts already rule out such a uniform law on the Wagner graph,
+which has eight vertices. The smallest bipartite obstruction has fourteen.
+\end{abstract}
+\input{introduction}
+\input{matching}
+\input{hardness}
+\input{tours}
+\input{obstructions}
+\par\begingroup
+\small\raggedright
+\let\noteitem\bibitem
+\renewcommand{\bibitem}{\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\noteitem}
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

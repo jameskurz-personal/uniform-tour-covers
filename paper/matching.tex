@@ -1,0 +1,199 @@
+\section{A simultaneous construction for laminar cuts}\label{sec:a2}
+
+\begin{a2}[Laminar 4-cut avoidance {\cite{kurz}}]
+Let $J$ be a bridgeless cubic multigraph and $\LL$ a laminar family of
+4-cuts with connected shores. In deterministic polynomial time one can
+construct a law on perfect matchings with marginals $1/3$ such that
+every support matching meets every $C\in\LL$ in zero or two edges.
+The support size and the bit lengths of the weights are polynomial in
+$n=|V(J)|$.
+\end{a2}
+
+Each opening left by a cut can be closed in three ways. Each choice
+forces one probability to vanish. We will use these zeros to make the
+laws on the two sides agree, simultaneously at all cuts.
+
+\subsection{Closing a shore}
+
+A bridgeless cubic multigraph is automatically loopless. A loop would
+leave just one other incidence at its vertex, making that edge a bridge.
+Parallel edges are allowed and retain their individual labels.
+If $\LL$ is empty, the conclusion follows directly from the matching
+decomposition below, also for disconnected $J$. Otherwise $J$ is connected.
+
+Let $C=\delta(A)$ with other shore $B$. To \emph{close} $A$, replace
+$B$ by two vertices joined by a link. Partition the four edges of $C$
+into two pairs and attach each pair to its own new vertex. There are
+three pairings. The result is cubic and loopless, even if two reattached
+edges now form a digon. Every cut keeping the link ends together lifts to
+a cut of $J$. A cut separating them contains the link. If it contained
+nothing else, the two pairs would have their ends in separate nonempty
+parts of $A$ with no edge between the parts, contrary to connectivity.
+Thus the closure is bridgeless.
+
+Any smaller shore $A'\subsetneq A$ in the family retains all four boundary
+labels. An edge in both boundaries simply acquires a new end outside
+$A'$. The outer shore of $A'$ stays connected, since the connected set
+$B$ has been replaced by a connected pair carrying all its attachments.
+Nesting and disjointness are preserved. The same assertions hold with the
+roles of $A$ and $B$ reversed.
+
+Root the family as in Section~1. Make the chosen shores and $V(J)$ the
+nodes of a tree, with each proper shore attached to its least strict
+superset. The \emph{core} of a node is its set minus its children. At a
+node $t$, the branches of the tree prescribe disjoint shores to replace
+by links, one for each incident tree edge. This gives a \emph{closed
+torso}. An original edge between two replaced shores joins two link
+ends. In particular the definition works even for an empty core.
+Successive closure, by the preceding argument, shows that every tuple
+of local pairings gives a bridgeless cubic multigraph.
+
+On each closed torso $H$ use the vector $x=\tfrac13\one_{E(H)}$.
+Its degree equations hold. For odd $S$, the cut $d_H(S)$ is odd and
+cannot be one, so $x(\delta_H(S))\ge1$. Edmonds' perfect matching
+polytope theorem~\cite{edmonds} now gives a law with these marginals.
+Fix one law per closure using the deterministic rule in Section~\ref{sec:algorithm}.
+
+\subsection{Seven traces and three numbers}
+
+The \emph{trace} at $C$ is the set of its edge labels selected by the
+matching. If the link is selected the trace is empty. Otherwise one edge
+is selected from each attached pair. Write $a_{ij}$ for the probability of
+trace $\{e_i,e_j\}$, where $C=\{e_1,e_2,e_3,e_4\}$ in a common order
+on both sides.
+
+Add the marginals of $e_1,e_2$ and subtract those of $e_3,e_4$.
+The result is $2(a_{12}-a_{34})=0$. Repeating this calculation gives
+\[
+     p_1=a_{12}=a_{34},\qquad p_2=a_{13}=a_{24},\qquad
+     p_3=a_{14}=a_{23}.
+\]
+The marginal of $e_1$ is the sum of these three numbers. Consequently
+\begin{equation}\label{eq:triangle}
+     p\in\Delta=\{p\ge0:p_1+p_2+p_3=1/3\},\qquad
+     \Pr(\varnothing)=1-2\textstyle\sum_i p_i=1/3 .
+\end{equation}
+Thus $p$ determines all seven probabilities. Closing with pairing $12|34$
+forces $p_1=0$, since the two edges at the same new vertex cannot both
+be used. In general, choosing pairing $i$ forces $p_i=0$.
+
+\subsection{All cuts at once}
+
+For every node $t$ let $\mathcal K_t$ consist of the $3^{\deg(t)}$ ways
+to close its torso. For $\kappa\in\prod_t\mathcal K_t$ put
+\[
+ q(\kappa)=\bigl(p_C^{\rm in}(\kappa)-p_C^{\rm out}(\kappa)\bigr)_{C\in\LL},
+ \qquad Q=\{q(\kappa):\kappa\in\textstyle\prod_t\mathcal K_t\}.
+\]
+The inner vector comes from the child at that tree edge and the outer
+vector from its parent. A mixture on tuples with mean difference zero
+gives consistent local laws by taking its marginal at each node.
+Conversely, given consistent mixtures at the nodes, their product gives
+a mixture of tuples with mean zero. It suffices to prove $0\in\conv Q$.
+
+Suppose otherwise. Strict separation gives a vector
+$\lambda=(\lambda_C)_{C\in\LL}$ with $\langle\lambda,q\rangle>0$
+for every $q\in Q$. At a fixed cut let $a\le b\le c$ be the three
+entries of $\lambda_C$. On the inner side choose the pairing indexed by
+a largest entry. On the outer side choose one indexed by a smallest
+entry. By~\eqref{eq:triangle}, whatever the resulting local laws,
+\begin{equation}\label{eq:median}
+       \lambda_C\cdot p_C^{\rm in}\ \le\ b/3\
+                  \le\ \lambda_C\cdot p_C^{\rm out}.
+\end{equation}
+Ties may be broken by label order. The choices concern different
+incidences of tree edges and can all be made simultaneously. Although
+one pairing can affect several trace laws at a node, it cannot undo a
+forced zero at another link. Summing~\eqref{eq:median} contradicts strict
+separation.
+
+\lead{Gluing.}
+Discard the auxiliary links, keeping the selected original labels at each
+node. Across a tree edge, group both lists of weighted outcomes by trace.
+Each group has the same total mass on the two sides. Within a group,
+couple the first remaining outcomes with mass equal to the smaller of their
+two remaining weights, subtract that mass and repeat. This is the
+north-west corner rule. It preserves both laws, including their traces at
+all other cuts. Merge nodes along tree edges until only one remains.
+
+An original edge has a copy at every node on the path between the cores
+containing its ends. Agreement of traces makes all these copies agree.
+Identifying them leaves each original vertex matched exactly once, with
+each edge still present with probability $1/3$. This proves existence.
+
+\subsection{Finding the mixture in polynomial time}\label{sec:algorithm}
+
+For any rational $\lambda$, the rule in~\eqref{eq:median} returns a tuple with $\langle\lambda,q\rangle\le0$. We use it to find a short list of columns witnessing consistency.
+
+\lead{Local computations.}
+There are $O(n)$ nodes by laminarity. The torso at $t$ has
+$|\operatorname{core}(t)|+2\deg(t)$ vertices, so their total number over
+one tuple is $n+4|\LL|$. Let $m_t$ denote the number of edges at $t$.
+Use Padberg--Rao odd-cut separation~\cite{pr} and the constructive
+decomposition theorem of Gr\"otschel, Lov\'asz and Schrijver
+\cite[Theorem~6.5.11]{gls} with fixed tie breaking. We obtain at most $m_t+1$ affinely independent matching vectors.
+
+Adjoin a row of ones to these columns and take a nonsingular square
+minor of full column rank $r_t$. Cramer's rule gives a common denominator
+$D_t$ equal to three times its absolute determinant, with
+$D_t\le 3r_t^{r_t/2}$ by Hadamard's inequality.
+In particular, for one tuple the product $\prod_t D_t$ clears the
+\emph{whole} vector $q$. Its bit length is $O(n\log n)$ because
+$\sum_t r_t=O(n)$. Choose a computable upper bound $\varphi$ on that
+length using the displayed estimates. This uniform row bound will also
+control the size of separating vectors.
+
+\lead{Collecting columns.}
+Put $d=3|\LL|$ and assume $d>0$. Consider the infeasible system
+\begin{equation}\label{eq:dual}
+                   \langle\lambda,q\rangle\ge1\qquad(q\in Q).
+\end{equation}
+At the $k$th ellipsoid centre $\lambda^{(k)}$, use~\eqref{eq:median}
+and the local computations to obtain $q^{(k)}$. Store its tuple and
+laws. If $q^{(k)}=0$, stop immediately and use this tuple alone.
+Otherwise cut through the centre, retaining the side
+$\langle\lambda-\lambda^{(k)},q^{(k)}\rangle\ge0$. This side contains
+every point satisfying the inequality just collected.
+
+If any collected subsystem is
+feasible, it has a solution $\lambda_0$ of norm at most
+\[
+                B= d\,d!\,2^{d\varphi}.
+\]
+Indeed, retain independent columns spanning the column space of its
+constraint matrix and set the other variables to zero. This preserves all
+attainable left sides and makes the feasible polyhedron pointed, so it
+has a vertex. Clear each active row by its own denominator. The resulting
+integer entries, including the right side, are bounded by $2^\varphi$.
+Cramer's rule on a full-rank active subsystem gives the stated bound,
+independently of the number of rows.
+
+Start with the ball of radius $R=2B+1$ about zero. Since every coordinate
+of $q$ has magnitude at most $1/3$, a feasible subsystem would contain
+the ball of radius $1/\sqrt d$ about $2\lambda_0$ inside the initial ball.
+Indeed for $\|u\|_2\le1/\sqrt d$,
+\[
+          \langle 2\lambda_0+u,q\rangle\ge 2-\|u\|_2\sqrt d/3>1
+\]
+on every collected row. Every update retains this whole ball if the
+final subsystem is feasible. The rational ellipsoid method~\cite{gls}
+reduces the volume below that of such a ball in
+$O(d^2\log(R\sqrt d))$ iterations, using polynomial precision.
+Hence the collected rows alone are infeasible.
+
+\lead{Recovering probabilities.}
+By separation, the collected columns contain zero in their convex hull.
+Solve the explicit rational linear program
+\[
+      \sum_k\alpha_k q^{(k)}=0,\qquad \sum_k\alpha_k=1,\qquad \alpha_k\ge0.
+\]
+A basic solution has at most $d+1$ positive entries and a polynomial-bit
+common denominator $D_\alpha$. For each node mix its local laws with
+these weights. Take $D$ to be the least common multiple of the products
+$D_\alpha D_{t,k}$ over active nodes and tuples, where $D_{t,k}$ is the
+local denominator. There are $O(n^2)$ products of polynomial bit length,
+so $D$ also has polynomial bit length. The coupling uses only minima and
+subtraction. Every mass remains a multiple of $1/D$, and each allocation
+exhausts at least one list entry. Supports therefore add at each merge.
+One tuple contributes at most $\sum_t(m_t+1)=O(n)$ entries, and at most
+$d+1=O(n)$ tuples are active, so the final support is $O(n^2)$. This proves Theorem A2.\hfill$\square$

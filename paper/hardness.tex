@@ -1,0 +1,129 @@
+\section{The cost of optimizing over the support}\label{sec:hard}
+
+Boyd, Iwata and Takazawa~\cite[Section~1]{bit} noted that the complexity of
+finding a minimum-weight 2-factor covering all 3- and 4-cuts was not known.
+We show that the problem is hard even when the nontrivial 4-cuts are the
+boundaries of squares that partition the vertices.
+
+\begin{hardness}
+Finding a minimum-cost 2-factor covering every 3- and 4-cut is NP-hard
+for nonnegative integer costs on simple bipartite three-edge-connected
+cubic graphs with no nontrivial 3-cuts. This holds even when the
+nontrivial 4-cuts have pairwise vertex-disjoint 4-cycle shores.
+\end{hardness}
+
+\begin{proof}
+Start with a nonempty simple instance $H$ of maximum independent set.
+Form $H'=H\vee K_3$. The three new vertices are adjacent to one another
+and to every old vertex. Deleting any two vertices leaves a universal
+vertex, so $H'$ is 3-connected. Any independent set containing a new
+vertex has size one. Thus $\alpha(H')=\alpha(H)$.
+
+\lead{From vertices to cycles.}
+For each $v\in V(H')$ take a cycle $Z_v$ of length $2\deg_{H'}(v)\ge6$.
+Mark edges alternately \emph{off} and \emph{on}, assigning the off edges
+bijectively to the edges incident with $v$. Orient each cycle consistently and color it so every off edge runs $0\to1$.
+For $uv\in E(H')$, let $ab$ and $cd$ be its assigned off edges in that
+order along $Z_u$ and $Z_v$. Add the connectors $ad$ and $bc$.
+Here $a,c$ have color $0$ and $b,d$ have color $1$. Both connectors
+respect the coloring. Every vertex receives exactly one connector, giving
+a simple bipartite cubic graph $J$ on $4|E(H')|$ vertices.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \x/\leftname/\rightname/\cycle in {0/a/b/u,5/d/c/v}{
+  \draw[ink] (\x,-.68)--(\x,.68);
+  \draw[accent,very thick] (\x,.68)--(\x,1.24) (\x,-.68)--(\x,-1.24);
+  \node[font=\small] at (\x,1.52) {$Z_{\cycle}$};
+}
+\draw[ink,dashed] (0,.68)--(5,.68) (0,-.68)--(5,-.68);
+\foreach \x/\y/\lab/\col/\pos in {0/.68/a/ink/left,0/-.68/b/white/left,5/.68/d/white/right,5/-.68/c/ink/right}{
+ \draw[ink,fill=\col] (\x,\y) circle (2.5pt) node[\pos=3pt] {$\lab$};
+}
+\node[font=\small] at (2.5,0) {$S_{uv}$};
+\node[font=\small] at (2.5,.96) {connector};
+\node[font=\small] at (-.5,0) {off};
+\node[font=\small] at (5.5,0) {off};
+\node[accent,font=\small] at (-.51,1.09) {on};
+\node[accent,font=\small] at (5.51,1.09) {on};
+\end{tikzpicture}
+\caption{The square for $uv$. The four short outside edges form its cut.
+The cut is saturated precisely when a connector-free matching chooses
+the on edges at both $u$ and $v$.}\label{fig:square}
+\end{figure}
+
+\lead{All small cuts.}
+Let $d_J(S)\le4$ and let $k$ count the cycles $Z_v$ meeting both shores.
+Each contributes at least two edges, so $k\le2$.
+
+If $k=0$, the shore consists of whole cycles. Each crossing edge of
+$H'$ contributes two connectors, giving at least six cut edges.
+
+If $k=1$, say at $Z_v$, then $H'-v$ is 2-connected. Whole cycles on
+both sides would contribute at least four connectors in addition to the
+two cycle edges. After complementing $S$ if necessary, $S$ lies in $Z_v$.
+Every vertex in $S$ sends a connector outside it, so $2+|S|\le4$.
+This gives only a singleton or two adjacent vertices.
+
+If $k=2$, say at $Z_u,Z_v$, no connector crosses the cut.
+Since $H'-\{u,v\}$ is connected, we may take $S\subseteq Z_u\cup Z_v$.
+Every connector with an end in $S$ has both ends there. Consequently
+$uv\in E(H')$, and $S$ is either the ends of one connector or the square
+$S_{uv}=\{a,b,c,d\}$ of Figure~\ref{fig:square}. Conversely, each such
+square has boundary size four and its complement has at least twenty
+vertices.
+
+This proves the connectivity assertions and classifies every nontrivial
+4-cut. The square shores are pairwise vertex-disjoint, so the cuts are
+laminar. The cuts themselves are not disjoint, because consecutive squares
+along a cycle share an on edge in their boundaries.
+
+\lead{Encoding an independent set.}
+Use the complementary perfect matching $P=E(J)\setminus F$. Trivial cuts
+are automatically covered by $F$. A matching using no connector chooses
+all on or all off edges of each $Z_v$. The four distinct edges leaving
+$S_{uv}$ are on edges, two on each cycle. Thus $P$ avoids all the required
+cuts precisely when the vertices whose cycles are on form an independent
+set of $H'$.
+
+Put $h=|V(H')|$ and $M=h+1=|V(H')|+1$. Give one marked on edge per cycle
+weight $1$, all other cycle edges weight $0$, and every connector weight
+$-M$. A matching using even one connector has weight at most $h-M=-1$.
+The all-off matching is feasible with weight zero. The maximum feasible
+weight is therefore $\alpha(H)$.
+
+Finally, use costs $c(e)=w(e)+M\in\{0,M,M+1\}$. Every 2-factor has
+constant cardinality $|F|=|V(J)|$, so
+\[
+ c(F)=w(E(J))+M|V(J)|-w(P)
+     =\tfrac12 M|V(J)|+h-w(P).
+\]
+The minimum recovers $\alpha(H)$, with polynomial construction size and
+integer costs. Adding one to every cost also gives strictly positive costs.
+\end{proof}
+
+\lead{What the reduction establishes.}
+By the equivalence of strong separation and optimization for rational
+polytopes~\cite{gls}, the convex hull of avoiding perfect matchings has
+no polynomial-time separation algorithm unless $\mathrm P=\mathrm{NP}$,
+even on these instances. Theorem A2 constructs a decomposition at one
+specific point of this polytope.
+
+\lead{Relation to square-free 2-factors.}
+On the graphs $J$ the problem is one about short cycles. A 2-factor misses
+the cut $\delta(S_{uv})$ exactly when the square on $S_{uv}$ is one of its
+components, and $J$ has no other squares. Hardness results of this kind
+were known. Boyd, Iwata and Takazawa~\cite{bit} credit
+Vornberger~\cite{vorn} with NP-hardness of finding a minimum-weight
+triangle- and square-free 2-factor in cubic graphs. B\'erczi and
+Kobayashi~\cite[Theorem~5.2]{bk} prove hardness of the weighted square-free
+problem on cubic bipartite planar graphs, also by reduction from
+independent set. Each edge gadget in their graphs contains three squares in
+a row, so the corresponding 4-cuts cross. The classification of small
+cuts above is what gives three-edge-connectivity and laminarity.
+
+For Vornberger's work we rely on the account in~\cite{bit}. We have not
+inspected that preprint, or his German thesis of the same
+year~\cite{vornthesis}, in full. We know of no earlier proof of NP-hardness
+for the weighted 2-factor problem with laminar four-edge-cut avoidance.

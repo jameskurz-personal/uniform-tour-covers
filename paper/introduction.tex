@@ -1,0 +1,96 @@
+\section{The cost of joining cycles}
+
+Suppose the edges of a network will be priced tomorrow. Today we want to
+choose a distribution on closed walks that visit every vertex. If no edge is
+traversed more than $\alpha$ times in expectation, then for \emph{every}
+nonnegative price vector $c$ the expected bill is at most $\alpha\sum_e c_e$.
+In particular, once prices are known we can take the cheapest walk in the
+support. The same distribution works for every choice of prices.
+
+Formally, a \emph{tour} of $G=(V,E)$ is a connected spanning multigraph
+on its edges with all degrees even. Write $m_T(e)$ for the multiplicity of
+$e$ in $T$. An \emph{$\alpha$-uniform tour cover} is a finite probability
+distribution satisfying
+\[
+                   \mathbb E\,m_T(e)\leq\alpha\qquad(e\in E).
+\]
+We use the convention of Haddadan, Newman and Ravi~\cite{hnr}. The
+loads may differ. The single number $\alpha$ bounds every one of them.
+
+In a cubic graph the complement of a perfect matching $P$ is a 2-factor
+$F$, a disjoint union of cycles spanning the vertices. Pay once for $F$.
+Contract its cycles, choose a spanning tree of the resulting graph, and pay
+twice for the tree. Now consider a cut of size four. If $P$ takes all four
+edges, none of the cycles crosses the cut. The tree must cross, and every
+edge it uses will be paid for twice. Our way of controlling this expense is
+to exclude that event throughout the support of the matching distribution.
+
+\subsection{Cuts and covers}
+
+Graphs are finite and simple unless multigraphs are specified. For
+$\varnothing\ne S\subsetneq V$, let $\delta(S)$ be the edges with exactly
+one end in $S$ and put $d(S)=|\delta(S)|$. A $k$-cut has size $k$.
+Its two \emph{shores} are $S$ and $V\setminus S$. Two cuts cross if all
+four intersections of their shores are nonempty. A family is \emph{laminar}
+if no two cross. Equivalently, orient each cut by choosing the shore missing a
+fixed root. The chosen sets are disjoint or nested.
+
+Since $3|S|=2|E(S)|+d(S)$ in a cubic graph, a 3-cut has odd shores
+and a 4-cut has even shores. Call these cuts \emph{nontrivial} when both
+shores have size at least three and four, respectively. A matching
+\emph{saturates} a cut if it contains the cut, and \emph{avoids} it
+otherwise. Equivalently, the complementary 2-factor \emph{covers} the cut
+by meeting it. A two-vertex shore of a 4-cut spans an edge, so the cut
+contains two edges incident with the same vertex and cannot be saturated.
+
+Split a three-edge-connected cubic graph at each nontrivial 3-cut, keeping
+both graphs obtained by contracting one shore to a vertex and deleting
+loops. Call the final pieces \emph{factors}. Write $\UU$ for the class in
+which, \emph{within each factor}, the nontrivial 4-cuts are laminar.
+
+\begin{cover}
+Every $G\in\UU$ has a $14/15$-uniform tour cover. If $G$ is bipartite
+it has an $8/9$-uniform tour cover. Recognition and construction of the
+covers take deterministic polynomial time.
+\end{cover}
+
+\subsection{Benchmarks and the matching problem}
+
+The vector $x=\tfrac23\one_E$ satisfies the subtour constraints. Its degree
+at every vertex is two and every cut has value at least two. Thus scaling
+$x$ by $4/3$ gives the target $8/9$ of \cite[Conjecture~2]{hnr}. This
+viewpoint connects the problem with work on structured subtour points by
+Boyd and Carr~\cite{bc}.
+Haddadan, Newman and Ravi~\cite[Theorems~1 and~7]{hnr} obtain $18/19$
+in general and $12/13$ for bipartite graphs.
+Haddadan and Newman~\cite[Theorem~1.5 and Proposition~1.6]{hn} give
+$(17/12)x$, hence $17/18$ in general. See also
+Haddadan's dissertation~\cite[Chapter~4]{thesis}.
+For Hamiltonian supports, Boyd and Seb\H{o}~\cite{bs} give
+$(9/7)x$, or $6/7$. Haddadan and Newman improve this to
+$(87/68)x$, or $29/34$, already
+below $8/9$. This is why the non-Hamiltonian examples in
+Section~\ref{sec:horton} matter.
+
+Kaiser and \v{S}krekovski~\cite{ks} showed that every bridgeless cubic
+graph has a 2-factor covering all 3- and 4-cuts with connected shores. Boyd, Iwata and
+Takazawa~\cite{bit} gave a polynomial algorithm and also solved the weighted
+problem for 3-cuts alone. In a three-edge-connected graph, contracting
+the cycles of such a factor gives edge-connectivity at least five~\cite{hnr}. To share the cost evenly we ask for a
+\emph{law}, meaning a probability distribution on perfect matchings, with
+\[
+           \Pr(e\in P)=1/3\quad(e\in E),
+           \qquad \Pr(C\subseteq P)=0\quad(C\in\LL).
+\]
+Here $\LL$ specifies the 4-cuts to avoid. The marginal condition already
+handles all 3-cuts.
+
+Theorem A2 below comes from the second version of the author's
+monograph~\cite{kurz}, \texttt{hexagon:2612.10617}, where it is the theorem
+on laminar 4-cut avoidance. The proof there, including its polynomial
+algorithm, treats the cuts one at a time by induction. Here we treat them all
+at once and give explicit bounds on the support and the bit lengths.
+Theorem H explains why an algorithm
+that optimizes over all avoiding matchings would be a much stronger result.
+Theorem U$^+$ then uses the law on separate factors. The last section
+shows where a uniform law can fail on small graphs.
